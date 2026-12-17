@@ -52,3 +52,30 @@ In all 5,000 rows, `diabetes = (fasting_glucose >= 126) OR (hba1c >= 6.5)`. A tr
 ## DVC note
 
 The raw dataset and generated outputs are DVC-tracked. This GitHub upload contains the DVC metadata and project source; DVC cache/data/model binaries are not included in this Git commit. A configured DVC remote is required for `dvc pull`, or provide `data/raw/synthetic_diabetes.csv` and run `dvc repro`.
+
+
+---
+
+# Assignment 2 — Serve the model with FastAPI
+
+A REST API for the Assignment 1 Random Forest model is included in this repository.
+
+- API source and schemas: `fastapi_app/`
+- Model loader: `fastapi_app/model_loader.py`
+- Model rebuild helper: `train_model.py`
+- Endpoint tests: `tests/test_api.py`
+- Curl test script: `curl_examples.sh`
+- Full API setup, endpoint descriptions and curl examples: [README_FASTAPI.md](README_FASTAPI.md)
+
+## Start the API
+
+```bash
+pip install -r requirements-api.txt
+dvc pull
+python train_model.py
+uvicorn fastapi_app.main:app --reload
+```
+
+The model and scaler binary artifacts are not committed in this source-code upload. The DVC remote must be configured and accessible to retrieve the Assignment 1 data/scaler; otherwise place the Assignment 1 SMOTE training CSV at `data/smote/train.csv` and the scaler at `models/scaler.joblib`, then run `python train_model.py`. The API returns HTTP 503 until both model artifacts are available.
+
+Run curl checks in another terminal using `bash curl_examples.sh`. Capture the actual terminal responses as submission evidence; no successful live curl run is claimed by this repository documentation.
