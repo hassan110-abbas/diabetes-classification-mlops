@@ -1,0 +1,36 @@
+stages:
+  preprocess:
+    cmd: python src/preprocess.py
+    deps: [data/raw/synthetic_diabetes.csv, src/preprocess.py]
+    params: [seed, test_size, target]
+    outs: [data/split, data/scaled, data/smote, models/scaler.joblib]
+  train:
+    cmd: python src/train.py
+    deps: [data/smote/train.csv, src/train.py]
+    params: [seed, target]
+    outs:
+      - models/logistic_regression.joblib
+      - models/random_forest.joblib
+      - models/svm_rbf.joblib
+  evaluate:
+    cmd: python src/evaluate.py
+    deps:
+      - data/scaled/test.csv
+      - models/logistic_regression.joblib
+      - models/random_forest.joblib
+      - models/svm_rbf.joblib
+      - src/evaluate.py
+    params: [target]
+    outs:
+      - reports/comparison.csv:
+          cache: false
+    metrics:
+      - reports/metrics.json:
+          cache: false
+  ablation:
+    cmd: python src/ablation.py
+    deps: [data/scaled/train.csv, data/scaled/test.csv, src/ablation.py]
+    params: [seed, target]
+    outs:
+      - reports/ablation.csv:
+          cache: false
