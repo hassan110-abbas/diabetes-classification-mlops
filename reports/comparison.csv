@@ -1,0 +1,4 @@
+model,accuracy,precision,recall,TN,FP,FN,TP
+logistic_regression,0.96,0.9856,0.952,345,9,31,615
+random_forest,1.0,1.0,1.0,354,0,0,646
+svm_rbf,0.958,0.9809,0.9536,342,12,30,616
