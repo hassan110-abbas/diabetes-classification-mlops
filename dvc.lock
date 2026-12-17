@@ -1,0 +1,121 @@
+schema: '2.0'
+stages:
+  preprocess:
+    cmd: python src/preprocess.py
+    deps:
+    - path: data/raw/synthetic_diabetes.csv
+      hash: md5
+      md5: dd287c24b46d04cd5f6b8fa50eb51154
+      size: 257889
+    - path: src/preprocess.py
+      hash: md5
+      md5: d1352e1773e1c168d0ea5bf6930888f7
+      size: 1714
+    params:
+      params.yaml:
+        seed: 42
+        target: diabetes
+        test_size: 0.2
+    outs:
+    - path: data/scaled
+      hash: md5
+      md5: b4356a9ce52892a804c5799eb46d95ad.dir
+      size: 1033977
+      nfiles: 2
+    - path: data/smote
+      hash: md5
+      md5: 1d0f9eb917bd56ce79401bf428d7593d.dir
+      size: 1084581
+      nfiles: 1
+    - path: data/split
+      hash: md5
+      md5: 386efc0a29f961838f634c20f84b72d8.dir
+      size: 258062
+      nfiles: 2
+    - path: models/scaler.joblib
+      hash: md5
+      md5: 2da94b3a4b41e84aec1ff9bd1e21faff
+      size: 1727
+  train:
+    cmd: python src/train.py
+    deps:
+    - path: data/smote/train.csv
+      hash: md5
+      md5: b0b4681f094f5b5f99381ffa4ee8d8a2
+      size: 1084581
+    - path: src/train.py
+      hash: md5
+      md5: 65dc3fe32ef8078c061e9aa6a3d28851
+      size: 773
+    params:
+      params.yaml:
+        seed: 42
+        target: diabetes
+    outs:
+    - path: models/logistic_regression.joblib
+      hash: md5
+      md5: 93dbb0b3789da3d8726a7cae339b2343
+      size: 918
+    - path: models/random_forest.joblib
+      hash: md5
+      md5: eaf8c32f9971638df9e3acf6b3946406
+      size: 652566
+    - path: models/svm_rbf.joblib
+      hash: md5
+      md5: f44218e5120a2075022241e0cb17aec9
+      size: 50985
+  evaluate:
+    cmd: python src/evaluate.py
+    deps:
+    - path: data/scaled/test.csv
+      hash: md5
+      md5: 5f923ae3fd8d959c91dcb6acdaf95565
+      size: 206984
+    - path: models/logistic_regression.joblib
+      hash: md5
+      md5: 93dbb0b3789da3d8726a7cae339b2343
+      size: 918
+    - path: models/random_forest.joblib
+      hash: md5
+      md5: eaf8c32f9971638df9e3acf6b3946406
+      size: 652566
+    - path: src/evaluate.py
+      hash: md5
+      md5: a7fba42df0d3e284224d5b43d8317161
+      size: 1095
+    params:
+      params.yaml:
+        target: diabetes
+    outs:
+    - path: reports/comparison.csv
+      hash: md5
+      md5: 250033e9e69aedbeaa8e3210af33bfd7
+      size: 175
+    - path: reports/metrics.json
+      hash: md5
+      md5: af4bed204da374cd085042f83dba1193
+      size: 277
+  ablation:
+    cmd: python src/ablation.py
+    deps:
+    - path: data/scaled/test.csv
+      hash: md5
+      md5: 5f923ae3fd8d959c91dcb6acdaf95565
+      size: 206984
+    - path: data/scaled/train.csv
+      hash: md5
+      md5: 5883fe1898f33783d9a701d645abec00
+      size: 826993
+    - path: src/ablation.py
+      hash: md5
+      md5: 1261f80eaa906217c904da889201c2fa
+      size: 1371
+    params:
+      params.yaml:
+        seed: 42
+        target: diabetes
+    outs:
+    - path: reports/ablation.csv
+      hash: md5
+      md5: 545b5ec3ff73d97a0a113176011b708b
+      size: 133
