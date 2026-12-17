@@ -1,0 +1,15 @@
+$ dvc --version
+3.67.1
+
+$ dvc status
+Data and pipelines are up to date.
+
+$ dvc push
+Everything is up to date.
+
+$ dvc status -c
+Cache and remote 'localstore' are in sync.
+
+$ dvc metrics show
+Path                  logistic_regression.accuracy    logistic_regression.precision    logistic_regression.recall    random_forest.accuracy    random_forest.precision    random_forest.recall    svm_rbf.accuracy    svm_rbf.precision    svm_rbf.recall
+reports/metrics.json  0.96                            0.9856                           0.952                         1.0                       1.0                        1.0                     0.958               0.9809               0.9536
